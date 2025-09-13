@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+table {
+  font-family: "Times New Roman", Times, serif;
+  width: calc(100%-250px);
+  border-collapse: collapse;
+  width: 100%;
+}
+thead {
+  background-color: var(--color-slate-900);
+  color: white;
+}
+th {
+  border: 1px solid white;
+  text-align: left;
+  padding: 8px;
+  color: white;
+}
+td {
+  border: 1px solid var(--color-slate-900);
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: var(--color-slate-500);
+}
+tr:nth-child(even) td {
+  color: white;
+}
+.tab_link.active {
+  color: var(--color-blue-500);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-gray-100);
+  }
+  button {
+    cursor: pointer;
+  }
+}
