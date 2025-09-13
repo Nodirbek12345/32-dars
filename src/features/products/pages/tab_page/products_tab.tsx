@@ -35,9 +35,9 @@ const ProductsTab = () => {
     showModal();
   }, []);
 
-  const handleLimitChange = (value: string) => {
-    setLimit(Number(value));
-  };
+  // const handleLimitChange = (value: string) => {
+  //   setLimit(Number(value));
+  // };
   const handleOrderChange = (value: string) => {
     setOrder(value);
   };
@@ -50,35 +50,7 @@ const ProductsTab = () => {
       />
       <div className="flex justify-between my-2">
         <div className="flex items-center gap-5">
-          <Select
-            defaultValue={""}
-            className="w-[200px]"
-            placeholder="Select a limit"
-            optionFilterProp="label"
-            onChange={handleLimitChange}
-            options={[
-              {
-                value: "",
-                label: "All",
-              },
-              {
-                value: "20",
-                label: "Products 20",
-              },
-              {
-                value: "30",
-                label: "Products 30",
-              },
-              {
-                value: "40",
-                label: "Products 40",
-              },
-              {
-                value: "50",
-                label: "Products 50",
-              },
-            ]}
-          />
+         
           <Select
             defaultValue={"latest"}
             className="w-[200px]"
@@ -88,15 +60,15 @@ const ProductsTab = () => {
             options={[
               {
                 value: "latest",
-                label: "Latest",
+                label: "Eng so'ngi",
               },
               {
                 value: "expensive",
-                label: "Expensive",
+                label: "Qimmatroq",
               },
               {
                 value: "cheapest",
-                label: "Cheapest",
+                label: "Arzonroq",
               },
             ]}
           />
