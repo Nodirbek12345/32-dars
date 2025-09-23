@@ -19,7 +19,7 @@ const Auth = lazy(() => import("../features/auth/pages/Auth"));
 const Login = lazy(() => import("../features/auth/pages/Login"));
 const Register = lazy(() => import("../features/auth/pages/Register"));
 const Otp = lazy(() => import("../features/auth/pages/Otp"));
-
+const Profile = lazy(()=>import("../features/profile/index"))
 const AppRoutes = () => {
   return useRoutes([
     {
@@ -51,6 +51,10 @@ const AppRoutes = () => {
             {
               path: "/user",
               element: <Users />,
+            },
+            {
+              path: "/profile",
+              element: <Profile />,
             },
           ],
         },

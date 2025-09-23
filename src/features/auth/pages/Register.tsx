@@ -45,7 +45,7 @@ const Register = () => {
   return (
     <div className="bg-slate-100 h-screen grid place-items-center">
       <div className="max-w-[450px] w-full bg-white p-6 rounded-xl shadow">
-        <h2 className="text-2xl font-bold mb-4">Register</h2>
+        <h2 className="text-[28px] text-center font-bold mb-4">Create an Account</h2>
          <Form
           name="basic"
           onFinish={onFinish}
@@ -99,10 +99,11 @@ const Register = () => {
               type="primary"
               htmlType="submit"
             >
-              Submit
+              Sign Up
             </Button>
           </Form.Item>
-          <Link to={"/login"}>Login</Link>
+          <p className="text-center">Already have an account?  <Link to={"/login"}>Login</Link></p>
+         
         </Form>
       </div>
     </div>

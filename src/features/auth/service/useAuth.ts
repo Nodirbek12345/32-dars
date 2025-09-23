@@ -15,8 +15,8 @@ export const useAuth = () => {
   const getAuthMe = () =>
     useQuery<any, any>({
       queryKey: [authKey],
-      queryFn: () => api.get("auth/me").then((res) => res.data),
-      retry: 0,
+      queryFn: () => api.get("auth/me").then((res) =>res.data),
+      retry: 1,
     });
 
   const signIn = useMutation<any, any, { email: string; password: string }>({

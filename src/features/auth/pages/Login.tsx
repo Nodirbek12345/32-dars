@@ -14,6 +14,7 @@ type FieldType = {
 
 const Login = () => {
   const { signIn } = useAuth();
+
   const dis = useDispatch();
   const nav = useNavigate();
   const { user } = useSelector((state: RootState) => state.auth);
@@ -26,8 +27,7 @@ const Login = () => {
   const onFinish: FormProps<FieldType>["onFinish"] = (values) => {
     signIn.mutate(values, {
       onSuccess: (res) => {
-        console.log(res);
-        dis(setToken(res.data));
+        dis(setToken(res.data.accessToken));
         dis(removeUser());
         nav("/");
       },
@@ -42,8 +42,13 @@ const Login = () => {
 
   return (
     <div className="bg-slate-100 h-screen grid place-items-center">
-      <div className="max-w-[450px] w-full bg-white p-6 rounded-xl shadow">
-        <h2 className="text-2xl font-bold mb-4">Sign in</h2>
+      <div className="max-w-[450px] w-full h-[530px] px-[57px] bg-white  rounded-[24px] shadow">
+        <h2 className="text-[32px] text-center font-bold mt-[90px]">
+          Login to Account
+        </h2>
+        <p className="text-[16px] text-center">
+          Please enter your email and password to continue
+        </p>
         <Form
           name="basic"
           onFinish={onFinish}
@@ -53,12 +58,12 @@ const Login = () => {
             user ? { email: user.email, password: user.password } : {}
           }
         >
-         <Form.Item<FieldType>
-            label="Email"
+          <Form.Item<FieldType>
+            label="Email address:"
             name="email"
             rules={[{ required: true, message: "Please input your email!" }]}
           >
-            <Input ref={inputRef} style={{ height: "40px" }} />
+            <Input placeholder="qwerty@gmail.com" ref={inputRef} style={{ height: "40px" }} />
           </Form.Item>
 
           <Form.Item<FieldType>
@@ -66,7 +71,7 @@ const Login = () => {
             name="password"
             rules={[{ required: true, message: "Please input your password!" }]}
           >
-            <Input.Password style={{ height: "40px" }} />
+            <Input.Password placeholder="********" style={{ height: "40px" }} />
           </Form.Item>
 
           {signIn.isError && (
@@ -81,10 +86,13 @@ const Login = () => {
               type="primary"
               htmlType="submit"
             >
-              Submit
+              Sign in
             </Button>
-          <Link to={"/register"}>Register</Link>
-            </Form.Item>
+            <p className="text-center mt-[18px]">
+              Don’t have an account?
+              <Link className="text-blue-500 decoration-solid underline" to={"/register"}> Create Account</Link>
+            </p>
+          </Form.Item>
         </Form>
       </div>
     </div>

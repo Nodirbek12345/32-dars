@@ -3,43 +3,24 @@ import { memo } from "react";
 import { NavLink } from "react-router-dom";
 import { InboxOutlined, StockOutlined, UserOutlined } from "@ant-design/icons";
 import Sider from "antd/es/layout/Sider";
-interface IUser {
-  fname: string;
-  lname: string;
-  adress: string;
-  role: string;
-}
+
 type SidebarProps = {
   collapsed: boolean;
-  data: IUser;
 };
 
-const Sidebar = ({ collapsed, data }: SidebarProps) => {
+const Sidebar = ({ collapsed }: SidebarProps) => {
   return (
     <div className="h-screen">
       <Sider
+        theme="light"
         trigger={null}
         collapsible
         collapsed={collapsed}
         className="h-screen  pt-[30px] w-[250px]"
       >
-        {!collapsed ? (
-          <div className="flex items-center gap-3 px-5">
-            <div className="size-10 bg-white rounded-full text- grid place-items-center font-bold">
-              {data?.fname.slice(0, 1)}
-            </div>
-            <div className="flex flex-col text-white">
-              <b>{data?.fname}</b>
-              <small>{data?.role || "Admin"}</small>
-            </div>
-          </div>
-        ) : (
-          <div className="size-10 m-auto bg-white rounded-full text- grid place-items-center font-bold">
-            {data?.fname.slice(0, 1)}
-          </div>
-        )}
+        {!collapsed ? <p className="text-[20px] text-[#4880FF] font-bold text-center mb-3">Dash<span className="text-black">Stack</span></p> : <p className="text-[20px] text-[#4880FF] font-bold text-center mb-3">Dash</p>}
         <Menu
-          theme="dark"
+          theme="light"
           mode="inline"
           items={[
             {
