@@ -15,8 +15,6 @@ type SidebarProps = {
 };
 
 const Sidebar = ({ collapsed, data }: SidebarProps) => {
-  console.log(data?.fname);
-
   return (
     <div className="h-screen">
       <Sider
