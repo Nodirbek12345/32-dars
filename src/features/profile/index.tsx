@@ -1,15 +1,15 @@
 import { memo } from "react";
-import { useAuth } from "../auth/service/useAuth";
+// import { useAuth } from "../auth/service/useAuth";
 
 const Profile = () => {
-  const { getAuthMe } = useAuth();
-  const { data: user } = getAuthMe();
-  interface IUser {
-    fname: string;
-    lname: string;
-    adress: string;
-    role: string;
-  }
+  // const { getAuthMe } = useAuth();
+  // const { data: user } = getAuthMe();
+  // interface IUser {
+  //   fname: string;
+  //   lname: string;
+  //   adress: string;
+  //   role: string;
+  // }
   const handleSubmit = (e: any) => {
     e.preventDefault();
   };

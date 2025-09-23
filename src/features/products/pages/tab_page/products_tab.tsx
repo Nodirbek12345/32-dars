@@ -9,11 +9,11 @@ import type { IProduct } from "../../interface";
 const ProductsTab = () => {
   const [editingItem, setEditingItem] = useState<IProduct | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [limit, setLimit] = useState(12);
+  // const [limit, setLimit] = useState(12);
   const [order, setOrder] = useState("latest");
 
   const { getProduct, deleteProduct } = useProducts();
-  const { data, isLoading } = getProduct({ limit, order });
+  const { data, isLoading } = getProduct({ order });
 
   const showModal = useCallback(() => {
     setIsModalOpen(true);
@@ -50,7 +50,6 @@ const ProductsTab = () => {
       />
       <div className="flex justify-between my-2">
         <div className="flex items-center gap-5">
-         
           <Select
             defaultValue={"latest"}
             className="w-[200px]"
